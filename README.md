@@ -2,26 +2,23 @@
 
 [![Windows tests](https://github.com/Yusuf-Hamdi/DownloadsOrganizer/actions/workflows/tests.yml/badge.svg)](https://github.com/Yusuf-Hamdi/DownloadsOrganizer/actions/workflows/tests.yml)
 
-Sort files in your Windows Downloads folder by extension. Preview a cleanup, run it once, or leave the organizer watching for new downloads. It works on **top-level files only** and leaves existing subfolders alone.
+Sort your Windows downloads by file type. Preview the changes first, run a one-time cleanup, or watch for new files as they arrive. Only files at the top level are sorted.
 
-## Example
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Start at sign-in](#optional-start-at-windows-sign-in) · [Tests](#tests)
 
-Suppose `Documents` already contains `invoice.pdf`. Here’s what happens when another invoice arrives alongside a photo, an archive, and an unfinished download:
+## What happens to my files?
 
-```text
-Before                            After
-Downloads/                        Downloads/
-├── Documents/                    ├── Documents/
-│   └── invoice.pdf               │   ├── invoice.pdf
-├── invoice.pdf                   │   └── invoice (1).pdf
-├── beach.JPG                     ├── Images/
-├── source.tar.gz                 │   └── beach.JPG
-└── video.mp4.part                ├── Archives/
-                                  │   └── source.tar.gz
-                                  └── video.mp4.part
-```
+Suppose `Documents` already contains an invoice. Here’s what a scan does with the next batch of downloads:
 
-Empty categories are omitted here. The organizer creates all ten category folders on a real scan. Files with unknown extensions go to `Other`.
+| In Downloads | After the scan | Why |
+| --- | --- | --- |
+| `invoice.pdf` | `Documents/invoice (1).pdf` | Keeps the existing invoice |
+| `beach.JPG` | `Images/beach.JPG` | Recognizes uppercase extensions |
+| `source.tar.gz` | `Archives/source.tar.gz` | Preserves the compound extension |
+| `video.mp4.part` | Unchanged | Skips unfinished downloads |
+| `Work/notes.txt` | Unchanged | Leaves files in subfolders alone |
+
+A real scan creates all ten category folders. Unrecognized file types go into `Other`.
 
 ## Quick start
 
@@ -65,7 +62,7 @@ The default is `Downloads` under your home directory. Set `DOWNLOADS_ORGANIZER_D
 - **Name conflicts:** [organizer.py](organizer.py) adds a numeric suffix when a destination exists, keeping compound extensions like `.tar.gz` intact.
 - **Monitoring:** [monitor.py](monitor.py) uses [watchdog](https://pypi.org/project/watchdog/) to handle creation, modification, and rename events. A fallback scan runs every ten minutes by default.
 
-Run `python main.py --help` for timing, logging, and scan options. Logs rotate at 5 MiB with three backups. They contain local paths and filenames; redact them before sharing.
+Run `.\.venv\Scripts\python.exe main.py --help` for timing, logging, and scan options. Logs rotate at 5 MiB with three backups. They contain local paths and filenames; redact them before sharing.
 
 ## Optional: start at Windows sign-in
 
